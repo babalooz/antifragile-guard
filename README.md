@@ -6,7 +6,7 @@ AI agents (and humans) reintroduce the same bugs over and over — a wrong field
 
 The more you use it, the harder your codebase is to break. That's antifragility — it gets stronger from the bugs it survives.
 
-> Born in production: this pattern runs an autonomous, AI-built data platform with 18 self-monitoring agents and 260+ invariants. Zero repeated bugs since adoption.
+> Born in production: this pattern runs an autonomous, AI-built data platform with 30+ self-monitoring agents and 260+ invariants. Zero repeated bugs since adoption.
 
 ---
 
@@ -62,7 +62,7 @@ When you fix a bug, tell your AI agent: *"remember this bug in the guard."* The 
 **Pro pack** — the self-evolving layer:
 - `analyst` — an LLM agent that reads your diffs, finds bug classes regex can't, and writes new checks for you.
 - `premortem` — runs your invariants against adversarial/fuzzed inputs to find failures *before* they ship.
-- A curated library of 40+ ready-made checks (secrets, schema drift, dependency pinning, model-ID validation, async footguns…).
+- A curated library of 8 battle-tested checks (secrets, schema drift, dependency pinning, model-ID validation, async footguns…) — copy in what fits.
 
 👉 Get the Pro pack on the marketplace (link coming at launch).
 
