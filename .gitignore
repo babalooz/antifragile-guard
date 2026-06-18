@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+guard/checks.py
+.DS_Store
+*.png
+
+# Pro pack: entregue só a compradores, fora do repo publico
+pro/
+
+# Marketing/prep interno: nao vai pro repo publico
+marketing/

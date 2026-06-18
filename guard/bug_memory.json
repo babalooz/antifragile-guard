@@ -1,0 +1,23 @@
+{
+  "_doc": "Append-only ledger of bugs that can never come back. Each entry pairs a bug class with the check that prevents it. NEVER delete entries — this memory is the moat. Add via `python guard.py remember`.",
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "title": "Example: status value drifted from the allowed set",
+      "cause": "Code used status='done' but the valid value is 'completed'. Free-text status strings drift silently.",
+      "check": "valid_status_values"
+    },
+    {
+      "id": "BUG-002",
+      "title": "A check scanned the guard's own source and self-triggered",
+      "cause": "A check's regex literal lives in its own source file; scanning that file matches the pattern against itself. Real lesson found while building this tool — checks must skip files sitting directly beside the guard engine.",
+      "check": "(_py_files helper skips the guard dir)"
+    },
+    {
+      "id": "BUG-003",
+      "title": "Excluding the whole guard subtree silently skipped the source root",
+      "cause": "Excluding `GUARD_DIR in path.parents` nukes any source root placed under the guard dir, so the guard passes while checking NOTHING (worst kind of failure). Fix: exclude immediate-parent only.",
+      "check": "(_py_files uses rf.parent == GUARD_DIR, not 'in parents')"
+    }
+  ]
+}
